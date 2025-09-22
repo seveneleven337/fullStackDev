@@ -13,12 +13,14 @@ const sequelize = new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
   host: DB_HOST,
   port: DB_PORT,
   dialect: "mysql",
-  logging: false, 
+  logging: false,
 });
 
 export const connectDB = async () => {
   try {
     await sequelize.authenticate();
+    await sequelize.sync({ alter: true });
+    console.log("Tables synchronized");
     console.log("Database connected successfully");
   } catch (error) {
     console.error("Unable to connect to the database:", error);
