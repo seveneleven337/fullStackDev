@@ -22,7 +22,6 @@ logs
 
 # Env files (secrets)
 .env
-.env.* 
 
 # Specific frontend (Next.js)
 frontend/full-stack-dev/.env.local
