@@ -1,5 +1,6 @@
 import { Sequelize } from "sequelize";
 import dotenv from "dotenv";
+import { seedInventory } from "../seeds/seed";
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ export const connectDB = async () => {
     await sequelize.sync({ alter: true });
     console.log("Tables synchronized");
     console.log("Database connected successfully");
+    seedInventory();
   } catch (error) {
     console.error("Unable to connect to the database:", error);
     process.exit(1);
