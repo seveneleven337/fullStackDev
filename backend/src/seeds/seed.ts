@@ -1,5 +1,6 @@
 import sequelize from "../config/db";
 import Inventory from "../models/inventary-models";
+import Supplier from "../models/supplier-models";
 
 export async function seedInventory() {
   try {
@@ -228,8 +229,6 @@ export async function seedInventory() {
       },
     ];
 
-    await Inventory.bulkCreate(inventoryItems);
-
     const suppliers = [
       { id: 1, name: "Apple" },
       { id: 2, name: "Microsoft" },
@@ -242,6 +241,9 @@ export async function seedInventory() {
       { id: 9, name: "Acer" },
       { id: 10, name: "Logitech" },
     ];
+
+    await Supplier.bulkCreate(suppliers);
+    await Inventory.bulkCreate(inventoryItems);
 
     const warehouses = ["Warehouse 1", "Warehouse 2", "Warehouse 3"];
 
