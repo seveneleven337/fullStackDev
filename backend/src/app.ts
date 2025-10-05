@@ -2,6 +2,7 @@ import express from "express";
 import inventoryRoutes from "./routes/inventary-routes";
 import supplierRoutes from "./routes/supplier-routes";
 import warehouseRoutes from "./routes/warehouse-routes";
+import categoryRoutes from "./routes/category-routes";
 
 const app = express();
 
