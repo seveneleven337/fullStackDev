@@ -12,5 +12,6 @@ app.use(express.json());
 app.use("/inventory", inventoryRoutes);
 app.use("/supplier", supplierRoutes);
 app.use("/warehouse", warehouseRoutes);
+app.use("/category", categoryRoutes);
 
 export default app;
