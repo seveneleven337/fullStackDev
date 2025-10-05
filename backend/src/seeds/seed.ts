@@ -1,4 +1,5 @@
 import sequelize from "../config/db";
+import Category from "../models/category-models";
 import Inventory from "../models/inventary-models";
 import Supplier from "../models/supplier-models";
 import Warehouse from "../models/warehouse-models";
@@ -249,10 +250,6 @@ export async function seedInventory() {
       { id: 3, name: "Barcelona", location: "Spain" },
     ];
 
-    await Supplier.bulkCreate(suppliers);
-    await Inventory.bulkCreate(inventoryItems);
-    await Warehouse.bulkCreate(warehouses);
-
     const categories = [
       { id: 1, name: "Laptops" },
       { id: 2, name: "Smartphones" },
@@ -262,6 +259,11 @@ export async function seedInventory() {
       { id: 6, name: "Tablets" },
       { id: 7, name: "Audio" },
     ];
+
+    await Supplier.bulkCreate(suppliers);
+    await Inventory.bulkCreate(inventoryItems);
+    await Warehouse.bulkCreate(warehouses);
+    await Category.bulkCreate(categories);
 
     console.log("Add dummy data to 'inventory'");
   } catch (error) {
