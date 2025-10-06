@@ -1,11 +1,26 @@
+import Category from "../models/category-models";
 import Inventory from "../models/inventary-models";
+import Supplier from "../models/supplier-models";
+import Warehouse from "../models/warehouse-models";
 
 export const getAllInventory = async () => {
-  return await Inventory.findAll();
+  return await Inventory.findAll({
+    include: [
+      { model: Supplier, as: "supplier" },
+      { model: Category, as: "category" },
+      { model: Warehouse, as: "warehouse" },
+    ],
+  });
 };
 
 export const getInventoryById = async (id: number) => {
-  return await Inventory.findByPk(id);
+  return await Inventory.findByPk(id, {
+    include: [
+      { model: Supplier, as: "supplier" },
+      { model: Category, as: "category" },
+      { model: Warehouse, as: "warehouse" },
+    ],
+  });
 };
 
 export const createInventory = async (data: any) => {

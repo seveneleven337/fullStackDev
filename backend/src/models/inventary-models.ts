@@ -1,5 +1,8 @@
 import { DataTypes } from "sequelize";
 import sequelize from "../config/db";
+import Supplier from "./supplier-models";
+import Warehouse from "./warehouse-models";
+import Category from "./category-models";
 
 const Inventory = sequelize.define(
   "Inventory",
@@ -31,21 +34,35 @@ const Inventory = sequelize.define(
       type: DataTypes.DECIMAL(10, 2),
       allowNull: false,
     },
-    category: {
-      type: DataTypes.STRING,
+    category_id: {
+      type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
+      references: {
+        model: Category,
+        key: "id",
+      },
+      onUpdate: "CASCADE",
+      onDelete: "SET NULL",
     },
-    location: {
-      type: DataTypes.STRING,
+    location_id: {
+      type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
+      references: {
+        model: Warehouse,
+        key: "id",
+      },
+      onUpdate: "CASCADE",
+      onDelete: "SET NULL",
     },
     supplier_id: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
-    },
-    status: {
-      type: DataTypes.BOOLEAN,
-      defaultValue: true,
+      references: {
+        model: Supplier,
+        key: "id",
+      },
+      onUpdate: "CASCADE",
+      onDelete: "SET NULL",
     },
   },
   {

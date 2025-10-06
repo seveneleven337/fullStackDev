@@ -15,10 +15,9 @@ export async function seedInventory() {
         description: "Laptop with M1 Pro chip",
         quantity: 150,
         price: 1999.99,
-        category: 1,
-        location: "Warehouse 1",
+        category_id: 1,
+        location_id: 1,
         supplier_id: 1,
-        status: true,
       },
       {
         sku: "204876",
@@ -26,10 +25,9 @@ export async function seedInventory() {
         description: "Ultrathin laptop with Windows 11",
         quantity: 220,
         price: 1599.99,
-        category: 1,
-        location: "Warehouse 2",
+        category_id: 1,
+        location_id: 2,
         supplier_id: 2,
-        status: true,
       },
       {
         sku: "309876",
@@ -37,10 +35,9 @@ export async function seedInventory() {
         description: "Latest generation Android smartphone",
         quantity: 180,
         price: 899.99,
-        category: 2,
-        location: "Warehouse 3",
+        category_id: 2,
+        location_id: 3,
         supplier_id: 3,
-        status: true,
       },
       {
         sku: "408765",
@@ -48,10 +45,9 @@ export async function seedInventory() {
         description: "Next-gen gaming console",
         quantity: 140,
         price: 499.99,
-        category: 3,
-        location: "Warehouse 1",
+        category_id: 3,
+        location_id: 1,
         supplier_id: 4,
-        status: true,
       },
       {
         sku: "501234",
@@ -59,10 +55,9 @@ export async function seedInventory() {
         description: "Ultralight business laptop",
         quantity: 170,
         price: 1799.99,
-        category: 1,
-        location: "Warehouse 2",
+        category_id: 1,
+        location_id: 2,
         supplier_id: 5,
-        status: true,
       },
       {
         sku: "602345",
@@ -70,10 +65,9 @@ export async function seedInventory() {
         description: "Premium convertible with touchscreen",
         quantity: 130,
         price: 1399.99,
-        category: 1,
-        location: "Warehouse 3",
+        category_id: 1,
+        location_id: 3,
         supplier_id: 6,
-        status: true,
       },
       {
         sku: "703210",
@@ -81,10 +75,9 @@ export async function seedInventory() {
         description: "Compact and powerful laptop",
         quantity: 190,
         price: 1499.99,
-        category: 1,
-        location: "Warehouse 1",
+        category_id: 1,
+        location_id: 1,
         supplier_id: 7,
-        status: true,
       },
       {
         sku: "804567",
@@ -92,10 +85,9 @@ export async function seedInventory() {
         description: "Gaming laptop with Ryzen and RTX",
         quantity: 210,
         price: 1699.99,
-        category: 4,
-        location: "Warehouse 2",
+        category_id: 4,
+        location_id: 2,
         supplier_id: 8,
-        status: true,
       },
       {
         sku: "905432",
@@ -103,10 +95,9 @@ export async function seedInventory() {
         description: "High performance gaming laptop",
         quantity: 175,
         price: 1499.99,
-        category: 4,
-        location: "Warehouse 3",
+        category_id: 4,
+        location_id: 3,
         supplier_id: 9,
-        status: true,
       },
       {
         sku: "106789",
@@ -114,10 +105,9 @@ export async function seedInventory() {
         description: "Ergonomic wireless mouse",
         quantity: 300,
         price: 99.99,
-        category: 5,
-        location: "Warehouse 1",
+        category_id: 5,
+        location_id: 1,
         supplier_id: 10,
-        status: true,
       },
       {
         sku: "207654",
@@ -125,10 +115,9 @@ export async function seedInventory() {
         description: "Tablet with Liquid Retina XDR display",
         quantity: 250,
         price: 1099.99,
-        category: 6,
-        location: "Warehouse 2",
+        category_id: 6,
+        location_id: 2,
         supplier_id: 1,
-        status: true,
       },
       {
         sku: "308765",
@@ -136,10 +125,9 @@ export async function seedInventory() {
         description: "Convertible tablet with detachable keyboard",
         quantity: 190,
         price: 1299.99,
-        category: 6,
-        location: "Warehouse 3",
+        category_id: 6,
+        location_id: 3,
         supplier_id: 2,
-        status: true,
       },
       {
         sku: "409876",
@@ -147,10 +135,9 @@ export async function seedInventory() {
         description: "High performance Android tablet",
         quantity: 160,
         price: 899.99,
-        category: 6,
-        location: "Warehouse 1",
+        category_id: 6,
+        location_id: 1,
         supplier_id: 3,
-        status: true,
       },
       {
         sku: "510987",
@@ -158,10 +145,9 @@ export async function seedInventory() {
         description: "Wireless headphones with noise cancellation",
         quantity: 220,
         price: 349.99,
-        category: 7,
-        location: "Warehouse 2",
+        category_id: 7,
+        location_id: 2,
         supplier_id: 4,
-        status: true,
       },
       {
         sku: "611234",
@@ -169,10 +155,9 @@ export async function seedInventory() {
         description: "Gaming laptop with RTX graphics",
         quantity: 180,
         price: 1299.99,
-        category: 4,
-        location: "Warehouse 3",
+        category_id: 4,
+        location_id: 3,
         supplier_id: 5,
-        status: true,
       },
       {
         sku: "712345",
@@ -180,10 +165,9 @@ export async function seedInventory() {
         description: "Gaming laptop with 144Hz display",
         quantity: 195,
         price: 1399.99,
-        category: 4,
-        location: "Warehouse 1",
+        category_id: 4,
+        location_id: 1,
         supplier_id: 6,
-        status: true,
       },
       {
         sku: "813456",
@@ -191,10 +175,9 @@ export async function seedInventory() {
         description: "Premium gaming laptop",
         quantity: 130,
         price: 1999.99,
-        category: 4,
-        location: "Warehouse 2",
+        category_id: 4,
+        location_id: 2,
         supplier_id: 7,
-        status: true,
       },
       {
         sku: "914567",
@@ -202,10 +185,9 @@ export async function seedInventory() {
         description: "Lightweight ultrabook with solid performance",
         quantity: 175,
         price: 1099.99,
-        category: 1,
-        location: "Warehouse 3",
+        category_id: 1,
+        location_id: 3,
         supplier_id: 8,
-        status: true,
       },
       {
         sku: "115678",
@@ -213,10 +195,9 @@ export async function seedInventory() {
         description: "Affordable lightweight ultrabook",
         quantity: 200,
         price: 899.99,
-        category: 1,
-        location: "Warehouse 1",
+        category_id: 1,
+        location_id: 1,
         supplier_id: 9,
-        status: true,
       },
       {
         sku: "216789",
@@ -224,10 +205,9 @@ export async function seedInventory() {
         description: "Gaming headset with detachable mic",
         quantity: 280,
         price: 129.99,
-        category: 5,
-        location: "Warehouse 2",
+        category_id: 5,
+        location_id: 2,
         supplier_id: 10,
-        status: true,
       },
     ];
 
@@ -260,15 +240,18 @@ export async function seedInventory() {
       { id: 7, name: "Audio" },
     ];
 
-    await Supplier.bulkCreate(suppliers);
-    await Inventory.bulkCreate(inventoryItems);
-    await Warehouse.bulkCreate(warehouses);
-    await Category.bulkCreate(categories);
+    await Promise.all([
+      Category.bulkCreate(categories),
+      Supplier.bulkCreate(suppliers),
+      Warehouse.bulkCreate(warehouses),
+    ]);
 
-    console.log("Add dummy data to 'inventory'");
+    await Inventory.bulkCreate(inventoryItems);
+
+    console.log(
+      "Seeding database with sample data for: Categories, Warehouses, Suppliers, and Inventory"
+    );
   } catch (error) {
     console.error("Error to create seed:", error);
-  } finally {
-    await sequelize.close();
   }
 }
