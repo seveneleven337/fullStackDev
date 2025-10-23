@@ -11,9 +11,14 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { InventoryRow } from "@/types/Common-types";
 import ResponsiveDatagrid from "@/components/ResponsiveDatagrid";
+import NewItemModal from "@/components/NewItemModal";
+import EditItemModal from "@/components/EditItemModal";
 
 export default function InventoryPage() {
   const [rows, setRows] = useState<InventoryRow[]>([]);
+  const [openNew, setOpenNew] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<any>(null);
 
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -69,12 +74,23 @@ export default function InventoryPage() {
     setRows(formatted);
   }, [data]);
 
-  const handleEdit = (id: string) => {
-    router.push(`/inventory/edit/${id}`);
+  const handleEdit = async (row: InventoryRow) => {
+    let original = data?.find((d) => String(d.id) === String(row.id));
+    if (!original) {
+      try {
+        const res = await api.get(`/inventory/${row.id}`);
+        original = res.data;
+      } catch (err) {
+        console.error("Failed to fetch item by id", err);
+      }
+    }
+
+    console.log("opening edit for item:", original ?? row);
+    setSelectedItem(original ?? row);
+    setEditOpen(true);
   };
 
   const handleDelete = (id: string) => {
-    console.log("Delete:", id);
     deleteMutation.mutate(id);
   };
 
@@ -83,30 +99,33 @@ export default function InventoryPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Navigation */}
       <Navbar />
-
-      {/* Main content */}
-      <main className="mt-8 p-5 flex-1">
-        {/* Header */}
-        <div className="flex justify-between mb-4">
+      <main className="mt-8 p-5 flex-grow">
+        <div className="flex justify-between m-4">
           <h1 className="text-2xl font-bold">Inventory</h1>
           <Button
             variant="contained"
             color="primary"
-            onClick={() => router.push("/add-item")}
+            onClick={() => setOpenNew(true)}
           >
             Add New Item
           </Button>
         </div>
-        {/* Data Grid */}
+
         <ResponsiveDatagrid
           rows={rows}
           onDelete={handleDelete}
           onEdit={handleEdit}
           isLoading={isLoading}
         />
-        {/* Footer */}
+
+        <NewItemModal open={openNew} onClose={() => setOpenNew(false)} />
+        <EditItemModal
+          open={editOpen}
+          onClose={() => setEditOpen(false)}
+          item={selectedItem}
+        />
+
         <Footer />
       </main>
     </div>

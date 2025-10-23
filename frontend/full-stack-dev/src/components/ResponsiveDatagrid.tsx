@@ -10,7 +10,7 @@ import { Button, Stack } from "@mui/material";
 interface ResponsiveDataGridProps {
   rows: InventoryRow[];
   onDelete: (id: string) => void;
-  onEdit: (id: string) => void;
+  onEdit: (row: InventoryRow) => void;
   isLoading?: boolean;
 }
 
@@ -40,14 +40,14 @@ export default function ResponsiveDatagrid({
       sortable: false,
       filterable: false,
       renderCell: (params) => {
-        const row = params.row;
+        const row = params.row as InventoryRow;
         return (
           <Stack direction="row" spacing={1}>
             <Button
               variant="outlined"
               color="primary"
               size="small"
-              onClick={() => onEdit(row.id)}
+              onClick={() => onEdit(row)}
             >
               Edit
             </Button>
@@ -55,7 +55,7 @@ export default function ResponsiveDatagrid({
               variant="outlined"
               color="error"
               size="small"
-              onClick={() => onDelete(row.id)}
+              onClick={() => onDelete(String(row.id))}
             >
               Delete
             </Button>
@@ -82,7 +82,7 @@ export default function ResponsiveDatagrid({
       });
     };
 
-    handleResize(); // initial visibility
+    handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
