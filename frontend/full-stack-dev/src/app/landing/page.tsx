@@ -1,9 +1,16 @@
 // app/page.tsx
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@headlessui/react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  ChartLine,
+  Lightning,
+  LightningIcon,
+  ShieldChevronIcon,
+} from "@phosphor-icons/react";
 
 export default function LandingPage() {
   return (
@@ -55,7 +62,9 @@ export default function LandingPage() {
         <div className="flex flex-wrap justify-center gap-6">
           {/* Card 1 */}
           <div className="bg-white p-6 rounded-lg shadow-md w-full sm:w-64 transition-transform hover:scale-105">
-            <div className="text-4xl mb-3">📊</div>
+            <div className="flex items-center justify-center text-4xl mb-3">
+              <ChartLine size={44} color="#ec7322" />
+            </div>
             <h3 className="text-xl font-semibold mb-2">Real-Time Analytics</h3>
             <p className="text-gray-600">
               Get instant insights into your stock levels, trends, and
@@ -64,7 +73,9 @@ export default function LandingPage() {
           </div>
           {/* Card 2 */}
           <div className="bg-white p-6 rounded-lg shadow-md w-full sm:w-64 transition-transform hover:scale-105">
-            <div className="text-4xl mb-3">🛡️</div>
+            <div className="flex items-center justify-center text-4xl mb-3">
+              <ShieldChevronIcon color="#242324" size={44} />
+            </div>
             <h3 className="text-xl font-semibold mb-2">Secure & Reliable</h3>
             <p className="text-gray-600">
               Your data is protected with enterprise-grade security and
@@ -73,7 +84,9 @@ export default function LandingPage() {
           </div>
           {/* Card 3 */}
           <div className="bg-white p-6 rounded-lg shadow-md w-full sm:w-64 transition-transform hover:scale-105">
-            <div className="text-4xl mb-3">⚡</div>
+            <div className="flex items-center justify-center text-4xl mb-3">
+              <LightningIcon size={44} color="#f5e324" />
+            </div>
             <h3 className="text-xl font-semibold mb-2">Lightning Fast</h3>
             <p className="text-gray-600">
               Optimized performance ensures smooth operations even with
