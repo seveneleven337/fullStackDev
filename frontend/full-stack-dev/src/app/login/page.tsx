@@ -1,27 +1,33 @@
 // app/login/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@headlessui/react";
+import { signInWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
+import { auth } from "@/firebase/firebase";
 
 export default function LoginPage() {
   const [user, setUser] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
 
+  useEffect(() => {
+    // redirect immediately if there's a current user
+    if (auth.currentUser) {
+      router.replace("/home");
+      return;
+    }
+    const unsub = onAuthStateChanged(auth, (u) => {
+      if (u) router.replace("/home");
+    });
+    return () => unsub();
+  }, [router]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      if (!user || !password) {
-        alert("Please fill in all fields");
-        return;
-      }
-      if (password === "a" && user === "a") router.push("/home");
-    } catch (error) {
-      console.error(error);
-      alert("Error login in");
-    }
+    await signInWithEmailAndPassword(auth, user, password);
+    router.replace("/home");
   };
 
   return (
