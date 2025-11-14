@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Input } from "@headlessui/react";
+import { Button, Input } from "@headlessui/react";
 import { signInWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/firebase";
 
@@ -36,6 +36,7 @@ export default function LoginPage() {
       className="flex flex-col gap-3 max-w-sm mx-auto mt-10"
     >
       <h1 className="text-2xl font-bold mb-4 text-center">Login</h1>
+      <label className="text-lg font-medium text-gray-600">User</label>
       <Input
         name="text"
         type="text"
@@ -45,6 +46,7 @@ export default function LoginPage() {
         className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-bgButton"
         required
       />
+      <label className="text-lg font-medium text-gray-600">Password</label>
       <Input
         name="password"
         type="password"
@@ -54,12 +56,12 @@ export default function LoginPage() {
         className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-bgButton"
         required
       />
-      <button
+      <Button
         type="submit"
-        className="p-2 bg-bgButton text-black rounded hover:bg-bgButton/80 transition"
+        className="rounded bg-button px-4 py-2 mt-4 text-sm text-white hover:bg-button/80"
       >
         Login
-      </button>
+      </Button>
     </form>
   );
 }

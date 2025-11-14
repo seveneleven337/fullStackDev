@@ -6,14 +6,7 @@ import {
   GridRenderCellParams,
 } from "@mui/x-data-grid";
 import { InventoryRow } from "@/types/Common-types";
-import {
-  Button,
-  Stack,
-  IconButton,
-  useMediaQuery,
-  useTheme,
-  Box,
-} from "@mui/material";
+import { Button, Stack, IconButton, useMediaQuery, useTheme, Box } from "@mui/material";
 import { PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface ResponsiveDataGridProps {
@@ -29,8 +22,7 @@ export default function ResponsiveDatagrid({
   onDelete,
   isLoading,
 }: ResponsiveDataGridProps) {
-  const [columnVisibility, setColumnVisibility] =
-    useState<GridColumnVisibilityModel>({});
+  const [columnVisibility, setColumnVisibility] = useState<GridColumnVisibilityModel>({});
 
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
@@ -149,16 +141,12 @@ export default function ResponsiveDatagrid({
         rows={rows}
         columns={columns}
         columnVisibilityModel={columnVisibility}
-        onColumnVisibilityModelChange={(newModel) =>
-          setColumnVisibility(newModel)
-        }
+        onColumnVisibilityModelChange={newModel => setColumnVisibility(newModel)}
         pageSizeOptions={[5, 10, 20]}
         initialState={{
           pagination: { paginationModel: { pageSize: 5, page: 0 } },
         }}
         loading={isLoading}
-        autoHeight
-        disableSelectionOnClick
       />
     </div>
   );
