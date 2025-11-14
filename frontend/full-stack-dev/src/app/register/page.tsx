@@ -1,9 +1,9 @@
 // app/register/page.tsx
 "use client";
-
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@headlessui/react";
+import { Button } from "@headlessui/react";
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -14,6 +14,8 @@ import { auth } from "@/firebase/firebase";
 export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [rePassword, setRePassword] = useState("");
+
   const router = useRouter();
 
   useEffect(() => {
@@ -22,20 +24,21 @@ export default function RegisterPage() {
       router.replace("/home");
       return;
     }
-    const unsub = onAuthStateChanged(auth, (u: User | null) => {
+    const unSub = onAuthStateChanged(auth, (u: User | null) => {
       if (u) router.replace("/home");
     });
-    return () => unsub();
+    return () => unSub();
   }, [router]);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+
     try {
+      if (rePassword !== password) throw new Error("Passwords do not match");
       await createUserWithEmailAndPassword(auth, email, password);
       router.replace("/home");
     } catch (err) {
       console.error("Register error", err);
-      // opcional: mostrar feedback al usuario
     }
   };
 
@@ -44,31 +47,47 @@ export default function RegisterPage() {
       onSubmit={handleRegister}
       className="flex flex-col gap-3 max-w-sm mx-auto mt-10"
     >
-      <h1 className="text-2xl font-bold mb-4 text-center">Register</h1>
+      <h1 className="text-2xl font-bold mb-4 text-center text-gray-600">
+        Register
+      </h1>
+      <label className="text-lg font-medium text-gray-600">User</label>
       <Input
         name="email"
         type="email"
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-bgButton"
+        className="p-2 border rounded focus:outline-none focus:ring-2"
         required
       />
+      <label className="text-lg font-medium text-gray-600">Password</label>
       <Input
         name="password"
         type="password"
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-bgButton"
+        className="p-2 border rounded focus:outline-none focus:ring-2 "
         required
       />
-      <button
+      <label className="text-lg font-medium text-gray-600">
+        Confirm password
+      </label>
+      <Input
+        name="ReEnterPassword"
+        type="ReEnterPassword"
+        placeholder="ReEnterPassword"
+        value={rePassword}
+        onChange={(e) => setRePassword(e.target.value)}
+        className="p-2 border rounded focus:outline-none focus:ring-2 "
+        required
+      />
+      <Button
         type="submit"
-        className="p-2 bg-bgButton text-black rounded hover:bg-bgButton/80 transition"
+        className="rounded bg-button px-4 py-2 mt-4 text-sm text-white hover:bg-button/80"
       >
         Register
-      </button>
+      </Button>
     </form>
   );
 }

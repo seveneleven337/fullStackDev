@@ -13,17 +13,17 @@ export default function Navbar() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
+    const unSub = onAuthStateChanged(auth, (u) => {
       setUser(u ? { email: u.email ?? undefined } : null);
     });
-    return () => unsub();
+    return () => unSub();
   }, []);
 
   const handleLogout = async () => {
     setLoading(true);
     try {
       await signOut(auth);
-      await router.replace("/landing");
+      router.replace("/landing");
     } catch (err) {
       console.error("Logout error", err);
     } finally {
@@ -48,18 +48,15 @@ export default function Navbar() {
           {!user ? (
             <>
               <Link href="/login" className="inline-block">
-                <button className="rounded bg-white px-4 py-2 text-sm text-black hover:bg-gray-200">
+                <Button className="rounded bg-white px-4 py-2 text-sm text-black hover:bg-gray-200">
                   Login
-                </button>
+                </Button>
               </Link>
 
               <Link href="/register" className="inline-block">
-                <button
-                  className="rounded px-4 py-2 text-sm text-white hover:opacity-90"
-                  style={{ backgroundColor: "#672BD9" }}
-                >
+                <Button className="rounded px-4 py-2 text-sm text-white hover:opacity-90 bg-[#672BD9]">
                   Register
-                </button>
+                </Button>
               </Link>
             </>
           ) : (
