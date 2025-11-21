@@ -4,11 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@headlessui/react";
 import { Button } from "@headlessui/react";
-import {
-  createUserWithEmailAndPassword,
-  onAuthStateChanged,
-  User,
-} from "firebase/auth";
+import { createUserWithEmailAndPassword, onAuthStateChanged, User } from "firebase/auth";
 import { auth } from "@/firebase/firebase";
 
 export default function RegisterPage() {
@@ -43,20 +39,15 @@ export default function RegisterPage() {
   };
 
   return (
-    <form
-      onSubmit={handleRegister}
-      className="flex flex-col gap-3 max-w-sm mx-auto mt-10"
-    >
-      <h1 className="text-2xl font-bold mb-4 text-center text-gray-600">
-        Register
-      </h1>
+    <form onSubmit={handleRegister} className="flex flex-col gap-3 max-w-sm mx-auto mt-10">
+      <h1 className="text-2xl font-bold mb-4 text-center text-gray-600">Register</h1>
       <label className="text-lg font-medium text-gray-600">User</label>
       <Input
         name="email"
         type="email"
         placeholder="Email"
         value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        onChange={e => setEmail(e.target.value)}
         className="p-2 border rounded focus:outline-none focus:ring-2"
         required
       />
@@ -66,19 +57,17 @@ export default function RegisterPage() {
         type="password"
         placeholder="Password"
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={e => setPassword(e.target.value)}
         className="p-2 border rounded focus:outline-none focus:ring-2 "
         required
       />
-      <label className="text-lg font-medium text-gray-600">
-        Confirm password
-      </label>
+      <label className="text-lg font-medium text-gray-600">Confirm password</label>
       <Input
         name="ReEnterPassword"
         type="ReEnterPassword"
         placeholder="ReEnterPassword"
         value={rePassword}
-        onChange={(e) => setRePassword(e.target.value)}
+        onChange={e => setRePassword(e.target.value)}
         className="p-2 border rounded focus:outline-none focus:ring-2 "
         required
       />

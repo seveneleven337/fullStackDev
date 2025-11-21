@@ -1,11 +1,11 @@
 // app/login/page.tsx
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { Button, Input } from "@headlessui/react";
-import { signInWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/firebase";
+import { Button, Input } from "@headlessui/react";
+import { onAuthStateChanged, signInWithEmailAndPassword } from "firebase/auth";
+import { useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
 
 export default function LoginPage() {
   const [user, setUser] = useState("");
@@ -18,7 +18,7 @@ export default function LoginPage() {
       router.replace("/home");
       return;
     }
-    const unsub = onAuthStateChanged(auth, (u) => {
+    const unsub = onAuthStateChanged(auth, u => {
       if (u) router.replace("/home");
     });
     return () => unsub();
@@ -31,10 +31,7 @@ export default function LoginPage() {
   };
 
   return (
-    <form
-      onSubmit={handleLogin}
-      className="flex flex-col gap-3 max-w-sm mx-auto mt-10"
-    >
+    <form onSubmit={handleLogin} className="flex flex-col gap-3 max-w-sm mx-auto mt-10">
       <h1 className="text-2xl font-bold mb-4 text-center">Login</h1>
       <label className="text-lg font-medium text-gray-600">User</label>
       <Input
@@ -42,7 +39,7 @@ export default function LoginPage() {
         type="text"
         placeholder="User"
         value={user}
-        onChange={(e) => setUser(e.target.value)}
+        onChange={e => setUser(e.target.value)}
         className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-bgButton"
         required
       />
@@ -52,7 +49,7 @@ export default function LoginPage() {
         type="password"
         placeholder="Password"
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={e => setPassword(e.target.value)}
         className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-bgButton"
         required
       />

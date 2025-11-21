@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/api";
+import { InventoryItem } from "@/store/store";
 
 type InventoryForm = {
   id?: number | string;
@@ -27,7 +28,7 @@ type InventoryForm = {
 type Props = {
   open: boolean;
   onClose: () => void;
-  item: any | null;
+  item: InventoryItem | null;
 };
 
 export default function EditItemModal({ open, onClose, item }: Props) {
@@ -67,15 +68,11 @@ export default function EditItemModal({ open, onClose, item }: Props) {
     const quantity = Number(item.quantity ?? 0);
     const price = Number(item.price ?? 0);
 
-    const category_id =
-      Number(item.category?.id ?? item.category_id ?? item.category ?? 0) || 0;
+    const category_id = Number(item.category?.id ?? item.category_id ?? item.category ?? 0) || 0;
 
-    const location_id =
-      Number(item.warehouse?.id ?? item.location_id ?? item.warehouse ?? 0) ||
-      0;
+    const location_id = Number(item.warehouse?.id ?? item.location_id ?? item.warehouse ?? 0) || 0;
 
-    const supplier_id =
-      Number(item.supplier?.id ?? item.supplier_id ?? item.supplier ?? 0) || 0;
+    const supplier_id = Number(item.supplier?.id ?? item.supplier_id ?? item.supplier ?? 0) || 0;
 
     setForm({
       id,
@@ -100,17 +97,15 @@ export default function EditItemModal({ open, onClose, item }: Props) {
       queryClient.invalidateQueries({ queryKey: ["inventory"] });
       onClose();
     },
-    onError: (err) => {
+    onError: err => {
       console.error("Error updating item", err);
     },
   });
 
-  const handleChange =
-    (key: keyof InventoryForm) => (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value =
-        e.target.type === "number" ? Number(e.target.value) : e.target.value;
-      setForm((s) => ({ ...s, [key]: value }));
-    };
+  const handleChange = (key: keyof InventoryForm) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.type === "number" ? Number(e.target.value) : e.target.value;
+    setForm(s => ({ ...s, [key]: value }));
+  };
 
   const handleSubmit = () => {
     if (!form.id) return;
@@ -122,12 +117,7 @@ export default function EditItemModal({ open, onClose, item }: Props) {
       <DialogTitle>Edit Inventory Item</DialogTitle>
       <DialogContent>
         <Box className="flex flex-col gap-3 mt-2">
-          <TextField
-            label="SKU"
-            value={form.sku}
-            onChange={handleChange("sku")}
-            fullWidth
-          />
+          <TextField label="SKU" value={form.sku} onChange={handleChange("sku")} fullWidth />
           <TextField
             label="Name"
             value={form.name}

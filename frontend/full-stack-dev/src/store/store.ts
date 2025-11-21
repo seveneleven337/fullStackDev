@@ -31,8 +31,8 @@ interface InventoryState {
   addItem: (item: InventoryItem) => void;
 }
 
-export const useInventoryStore = create<InventoryState>((set) => ({
+export const useInventoryStore = create<InventoryState>(set => ({
   items: [],
-  setItems: (items) => set({ items }),
-  addItem: (item) => set((state) => ({ items: [...state.items, item] })),
+  setItems: items => set({ items }),
+  addItem: item => set(state => ({ items: [...state.items, item] })),
 }));

@@ -13,7 +13,7 @@ export default function Navbar() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const unSub = onAuthStateChanged(auth, (u) => {
+    const unSub = onAuthStateChanged(auth, u => {
       setUser(u ? { email: u.email ?? undefined } : null);
     });
     return () => unSub();
@@ -61,9 +61,7 @@ export default function Navbar() {
             </>
           ) : (
             <div className="flex items-center gap-3">
-              <span className="text-sm text-gray-700 hidden sm:inline">
-                {user.email}
-              </span>
+              <span className="text-sm text-gray-700 hidden sm:inline">{user.email}</span>
               <Button
                 onClick={handleLogout}
                 className="rounded bg-white px-4 py-2 text-sm text-black hover:bg-gray-200"

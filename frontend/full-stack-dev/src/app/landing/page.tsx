@@ -1,16 +1,11 @@
 // app/page.tsx
 "use client";
-import Link from "next/link";
-import Image from "next/image";
-import { Button } from "@headlessui/react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import {
-  ChartLine,
-  Lightning,
-  LightningIcon,
-  ShieldChevronIcon,
-} from "@phosphor-icons/react";
+import Navbar from "@/components/Navbar";
+import { Button } from "@headlessui/react";
+import { ChartLine, LightningIcon, ShieldChevronIcon } from "@phosphor-icons/react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function LandingPage() {
   return (
@@ -18,7 +13,7 @@ export default function LandingPage() {
       {/* Navigation */}
       <Navbar />
       {/* Hero Section */}
-      <section className="mt-8 sm:mt-12 lg:mt-16 px-4 sm:px-8 lg:px-16 py-12 sm:py-16 lg:py-24 text-center md:text-left">
+      <section className="mt-8 px-4 sm:px-8 lg:px-16 py-12 sm:py-16 lg:py-24 text-center md:text-left">
         <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-12 px-4">
           {/* right content */}
           <div className="flex-1">
@@ -27,9 +22,8 @@ export default function LandingPage() {
               <span className="block text-blue-600">Effortlessly</span>
             </h1>
             <p className="text-lg text-gray-600 mb-8">
-              ShelfMate helps you track, manage, and optimize your inventory in
-              real-time. Say goodbye to stockouts and hello to streamlined
-              operations.
+              ShelfMate helps you track, manage, and optimize your inventory in real-time. Say
+              goodbye to stock outs and hello to streamlined operations.
             </p>
             <div className="flex flex-wrap justify-center md:justify-start gap-4">
               <Link href="/login">
@@ -62,13 +56,12 @@ export default function LandingPage() {
         <div className="flex flex-wrap justify-center gap-6">
           {/* Card 1 */}
           <div className="bg-white p-6 rounded-lg shadow-md w-full sm:w-64 transition-transform hover:scale-105">
-            <div className="flex items-center justify-center text-4xl mb-3">
+            <div className="flex items-center justify-center mb-3">
               <ChartLine size={44} color="#ec7322" />
             </div>
             <h3 className="text-xl font-semibold mb-2">Real-Time Analytics</h3>
             <p className="text-gray-600">
-              Get instant insights into your stock levels, trends, and
-              performance metrics.
+              Get instant insights into your stock levels, trends, and performance metrics.
             </p>
           </div>
           {/* Card 2 */}
@@ -78,8 +71,7 @@ export default function LandingPage() {
             </div>
             <h3 className="text-xl font-semibold mb-2">Secure & Reliable</h3>
             <p className="text-gray-600">
-              Your data is protected with enterprise-grade security and
-              automatic backups.
+              Your data is protected with enterprise-grade security and automatic backups.
             </p>
           </div>
           {/* Card 3 */}
@@ -89,8 +81,7 @@ export default function LandingPage() {
             </div>
             <h3 className="text-xl font-semibold mb-2">Lightning Fast</h3>
             <p className="text-gray-600">
-              Optimized performance ensures smooth operations even with
-              thousands of items.
+              Optimized performance ensures smooth operations even with thousands of items.
             </p>
           </div>
         </div>
