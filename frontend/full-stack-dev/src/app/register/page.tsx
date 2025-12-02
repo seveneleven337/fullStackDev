@@ -6,6 +6,7 @@ import { Input } from "@headlessui/react";
 import { Button } from "@headlessui/react";
 import { createUserWithEmailAndPassword, onAuthStateChanged, User } from "firebase/auth";
 import { auth } from "@/firebase/firebase";
+import { toast } from "sonner";
 
 export default function RegisterPage() {
   const [email, setEmail] = useState("");
@@ -31,10 +32,16 @@ export default function RegisterPage() {
 
     try {
       if (rePassword !== password) throw new Error("Passwords do not match");
-      await createUserWithEmailAndPassword(auth, email, password);
+
+
+
+
+
+ 
+await createUserWithEmailAndPassword(auth, email, password);
       router.replace("/home");
     } catch (err) {
-      console.error("Register error", err);
+      toast.error("Event has not been created");
     }
   };
 
