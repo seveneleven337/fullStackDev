@@ -1,11 +1,10 @@
 "use client";
-import React from "react";
 import Image from "next/image";
 
 export default function Footer() {
   return (
     <div>
-      <footer className="py-8 text-center border-t border-gray-300 mt-8 ">
+      <footer className="py-8 text-center border-t border-gray-300 ">
         <div className="flex items-center justify-center mb-2">
           <div className="flex flex-col items-end gap-2">
             <Image

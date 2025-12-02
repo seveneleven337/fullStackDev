@@ -1,15 +1,16 @@
-import React, { useState } from "react";
+import api from "@/lib/api";
 import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
-  TextField,
   Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  TextField,
 } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import api from "@/lib/api";
+import React, { useState } from "react";
+import { toast } from "sonner";
 
 type Props = {
   open: boolean;
@@ -49,21 +50,20 @@ export default function NewItemModal({ open, onClose }: Props) {
         supplier_id: 0,
       });
     },
-    onError: (err) => {
+    onError: err => {
       console.error("Error creating item", err);
     },
   });
 
-  const handleChange =
-    (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value =
-        e.target.type === "number" ? Number(e.target.value) : e.target.value;
-      setForm((s) => ({ ...s, [key]: value }));
-    };
+  const handleChange = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.type === "number" ? Number(e.target.value) : e.target.value;
+    setForm(s => ({ ...s, [key]: value }));
+  };
 
   const handleSubmit = () => {
     if (!form.name) return;
     createMutation.mutate(form);
+    toast.success("Item created successfully");
   };
 
   return (
@@ -71,12 +71,7 @@ export default function NewItemModal({ open, onClose }: Props) {
       <DialogTitle>New Inventory Item</DialogTitle>
       <DialogContent>
         <Box className="flex flex-col gap-3 mt-2">
-          <TextField
-            label="SKU"
-            value={form.sku}
-            onChange={handleChange("sku")}
-            fullWidth
-          />
+          <TextField label="SKU" value={form.sku} onChange={handleChange("sku")} fullWidth />
           <TextField
             label="Name"
             value={form.name}

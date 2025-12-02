@@ -1,11 +1,11 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { auth } from "@/firebase/firebase";
 import { Button } from "@headlessui/react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { auth } from "@/firebase/firebase";
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const router = useRouter();
@@ -13,7 +13,7 @@ export default function Navbar() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const unSub = onAuthStateChanged(auth, (u) => {
+    const unSub = onAuthStateChanged(auth, u => {
       setUser(u ? { email: u.email ?? undefined } : null);
     });
     return () => unSub();
@@ -61,9 +61,7 @@ export default function Navbar() {
             </>
           ) : (
             <div className="flex items-center gap-3">
-              <span className="text-sm text-gray-700 hidden sm:inline">
-                {user.email}
-              </span>
+              <span className="text-sm text-gray-700 hidden sm:inline">{user.email}</span>
               <Button
                 onClick={handleLogout}
                 className="rounded bg-white px-4 py-2 text-sm text-black hover:bg-gray-200"

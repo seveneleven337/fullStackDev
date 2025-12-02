@@ -1,45 +1,22 @@
-// eslint.config.mjs
-import js from "@eslint/js";
-import next from "@next/eslint-plugin-next";
-import tseslint from "@typescript-eslint/eslint-plugin";
-import tsParser from "@typescript-eslint/parser";
-import prettierPlugin from "eslint-plugin-prettier";
+import eslintJs from "@eslint/js";
 import prettierConfig from "eslint-config-prettier";
+import prettierPlugin from "eslint-plugin-prettier";
+import { defineConfig, globalIgnores } from "eslint/config";
+import tseslint from "typescript-eslint";
 
-export default [
+const eslintConfig = defineConfig([
+  eslintJs.configs.recommended,
+  ...tseslint.configs.recommended,
+  globalIgnores(["node_modules/", "dist/", "build/", ".next/"]),
+  prettierConfig,
   {
-    ignores: ["node_modules", ".next", "dist"],
-  },
-  js.configs.recommended,
-  {
-    files: ["**/*.{ts,tsx,js,jsx}"],
-    languageOptions: {
-      parser: tsParser,
-      parserOptions: {
-        project: "./tsconfig.json",
-      },
-    },
     plugins: {
-      "@typescript-eslint": tseslint,
       prettier: prettierPlugin,
-      next,
     },
     rules: {
-      ...tseslint.configs.recommended.rules,
-      ...prettierConfig.rules,
-      "@typescript-eslint/no-unused-vars": ["warn"],
-      "@typescript-eslint/explicit-function-return-type": "off",
-      "prettier/prettier": [
-        "error",
-        {
-          endOfLine: "auto",
-          semi: true,
-          singleQuote: false,
-          tabWidth: 2,
-          trailingComma: "es5",
-          printWidth: 100,
-        },
-      ],
+      "prettier/prettier": "error",
     },
   },
-];
+]);
+
+export default eslintConfig;

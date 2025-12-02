@@ -1,18 +1,19 @@
-import { useState, useEffect } from "react";
+import { InventoryItem } from "@/store/store";
+import { InventoryRow } from "@/types/Common-types";
+import { Box, Button, IconButton, Stack, useMediaQuery, useTheme } from "@mui/material";
 import {
   DataGrid,
   GridColDef,
   GridColumnVisibilityModel,
   GridRenderCellParams,
 } from "@mui/x-data-grid";
-import { InventoryRow } from "@/types/Common-types";
-import { Button, Stack, IconButton, useMediaQuery, useTheme, Box } from "@mui/material";
 import { PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react";
+import { useEffect, useState } from "react";
 
 interface ResponsiveDataGridProps {
   rows: InventoryRow[];
   onDelete: (id: string) => void;
-  onEdit: (row: InventoryRow) => void;
+  onEdit: (row: InventoryItem) => void;
   isLoading?: boolean;
 }
 
@@ -44,9 +45,8 @@ export default function ResponsiveDatagrid({
       sortable: false,
       filterable: false,
       renderCell: (params: GridRenderCellParams<any, InventoryRow>) => {
-        const row = params.row as InventoryRow;
+        const row = params.row as InventoryItem;
         return (
-          // make the cell use full height and center contents both axis
           <Box
             sx={{
               width: "100%",

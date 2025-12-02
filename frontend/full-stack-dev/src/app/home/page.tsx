@@ -1,26 +1,24 @@
 // app/inventory/page.tsx
 "use client";
 
-import { useEffect, useState } from "react";
-import { InventoryItem } from "../../store/store";
-import { Button } from "@mui/material";
-import { useRouter } from "next/navigation";
-import api from "@/lib/api";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import EditItemModal from "@/components/EditItemModal";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { InventoryRow } from "@/types/Common-types";
-import ResponsiveDatagrid from "@/components/ResponsiveDatagrid";
 import NewItemModal from "@/components/NewItemModal";
-import EditItemModal from "@/components/EditItemModal";
+import ResponsiveDatagrid from "@/components/ResponsiveDatagrid";
+import api from "@/lib/api";
+import { InventoryRow } from "@/types/Common-types";
+import { Button } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { InventoryItem } from "../../store/store";
 
 export default function InventoryPage() {
   const [rows, setRows] = useState<InventoryRow[]>([]);
   const [openNew, setOpenNew] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
-  const [selectedItem, setSelectedItem] = useState<any>(null);
-
-  const router = useRouter();
+  const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
   const queryClient = useQueryClient();
 
   // React Query to fetch inventory array
@@ -41,7 +39,7 @@ export default function InventoryPage() {
       // Invalidate and refetch inventory data after deletion
       queryClient.invalidateQueries({ queryKey: ["inventory"] });
     },
-    onError: (err) => {
+    onError: err => {
       console.error("Error deleting inventory item:", err);
     },
   });
@@ -50,32 +48,23 @@ export default function InventoryPage() {
   useEffect(() => {
     if (!data) return;
     // Map raw data to a flat structure (InventoryRow[]) for the table
-    const formatted: InventoryRow[] = data.map((item) => ({
+    const formatted: InventoryRow[] = data.map(item => ({
       id: Number(item.id),
       sku: item.sku,
       name: item.name,
       description: item.description,
       quantity: item.quantity,
       price: Number(item.price ?? 0),
-      category:
-        typeof item.category === "string"
-          ? item.category
-          : item.category?.name ?? "",
-      location:
-        typeof item.warehouse === "string"
-          ? item.warehouse
-          : item.warehouse?.name ?? "",
-      supplier:
-        typeof item.supplier === "string"
-          ? item.supplier
-          : item.supplier?.name ?? "",
+      category: typeof item.category === "string" ? item.category : (item.category?.name ?? ""),
+      location: typeof item.warehouse === "string" ? item.warehouse : (item.warehouse?.name ?? ""),
+      supplier: typeof item.supplier === "string" ? item.supplier : (item.supplier?.name ?? ""),
     }));
 
     setRows(formatted);
   }, [data]);
 
-  const handleEdit = async (row: InventoryRow) => {
-    let original = data?.find((d) => String(d.id) === String(row.id));
+  const handleEdit = async (row: InventoryItem) => {
+    let original = data?.find(d => String(d.id) === String(row.id));
     if (!original) {
       try {
         const res = await api.get(`/inventory/${row.id}`);
@@ -84,7 +73,6 @@ export default function InventoryPage() {
         console.error("Failed to fetch item by id", err);
       }
     }
-
     console.log("opening edit for item:", original ?? row);
     setSelectedItem(original ?? row);
     setEditOpen(true);
@@ -92,6 +80,7 @@ export default function InventoryPage() {
 
   const handleDelete = (id: string) => {
     deleteMutation.mutate(id);
+    toast.success("Item deleted successfully");
   };
 
   if (isLoading) return <div>loading inventory</div>;
@@ -103,29 +92,18 @@ export default function InventoryPage() {
       <main className="mt-8 p-5 flex-grow">
         <div className="flex justify-between m-4">
           <h1 className="text-2xl font-bold">Inventory</h1>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={() => setOpenNew(true)}
-          >
+          <Button variant="contained" color="primary" onClick={() => setOpenNew(true)}>
             Add New Item
           </Button>
         </div>
-
         <ResponsiveDatagrid
           rows={rows}
           onDelete={handleDelete}
           onEdit={handleEdit}
           isLoading={isLoading}
         />
-
         <NewItemModal open={openNew} onClose={() => setOpenNew(false)} />
-        <EditItemModal
-          open={editOpen}
-          onClose={() => setEditOpen(false)}
-          item={selectedItem}
-        />
-
+        <EditItemModal open={editOpen} onClose={() => setEditOpen(false)} item={selectedItem} />
         <Footer />
       </main>
     </div>
