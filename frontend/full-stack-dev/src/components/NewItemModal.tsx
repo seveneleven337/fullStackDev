@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import React, { useState } from "react";
+import { toast } from "sonner";
 
 type Props = {
   open: boolean;
@@ -62,6 +63,7 @@ export default function NewItemModal({ open, onClose }: Props) {
   const handleSubmit = () => {
     if (!form.name) return;
     createMutation.mutate(form);
+    toast.success("Item created successfully");
   };
 
   return (

@@ -11,6 +11,7 @@ import { InventoryRow } from "@/types/Common-types";
 import { Button } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { InventoryItem } from "../../store/store";
 
 export default function InventoryPage() {
@@ -79,6 +80,7 @@ export default function InventoryPage() {
 
   const handleDelete = (id: string) => {
     deleteMutation.mutate(id);
+    toast.success("Item deleted successfully");
   };
 
   if (isLoading) return <div>loading inventory</div>;
