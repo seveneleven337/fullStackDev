@@ -1,11 +1,11 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { auth } from "@/firebase/firebase";
 import { Button } from "@headlessui/react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { auth } from "@/firebase/firebase";
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const router = useRouter();

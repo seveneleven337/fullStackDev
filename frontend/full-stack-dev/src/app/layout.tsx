@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
-import "./globals.css";
 import { Providers } from "@/providers/providers";
+import type { Metadata } from "next";
 import { Toaster } from "sonner";
-
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -18,7 +17,9 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <Providers>
-           <Toaster richColors closeButton />{children}</Providers>
+          <Toaster richColors closeButton />
+          {children}
+        </Providers>
       </body>
     </html>
   );

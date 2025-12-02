@@ -1,11 +1,10 @@
 // app/register/page.tsx
 "use client";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { Input } from "@headlessui/react";
-import { Button } from "@headlessui/react";
-import { createUserWithEmailAndPassword, onAuthStateChanged, User } from "firebase/auth";
 import { auth } from "@/firebase/firebase";
+import { Button, Input } from "@headlessui/react";
+import { createUserWithEmailAndPassword, onAuthStateChanged, User } from "firebase/auth";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export default function RegisterPage() {
@@ -33,15 +32,10 @@ export default function RegisterPage() {
     try {
       if (rePassword !== password) throw new Error("Passwords do not match");
 
-
-
-
-
- 
-await createUserWithEmailAndPassword(auth, email, password);
+      await createUserWithEmailAndPassword(auth, email, password);
       router.replace("/home");
     } catch (err) {
-      toast.error("Event has not been created");
+      toast.error("Event has not been created" + err);
     }
   };
 

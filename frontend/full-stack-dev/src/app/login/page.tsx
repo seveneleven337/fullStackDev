@@ -6,6 +6,7 @@ import { Button, Input } from "@headlessui/react";
 import { onAuthStateChanged, signInWithEmailAndPassword } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export default function LoginPage() {
   const [user, setUser] = useState("");
@@ -26,8 +27,13 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    await signInWithEmailAndPassword(auth, user, password);
-    router.replace("/home");
+    await signInWithEmailAndPassword(auth, user, password)
+      .then(() => {
+        router.replace("/home");
+      })
+      .catch(error => {
+        toast.error(error.message);
+      });
   };
 
   return (
